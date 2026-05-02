@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MVMT | Modern Watches, Sunglasses & Accessories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Montserrat', sans-serif; color: #1a1a1a; }
+
+    /* ── ANNOUNCEMENT BAR ── */
+    .announcement-bar {
+      background: #F05A28;
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+    .announcement-bar a {
+      color: #fff;
+      text-decoration: underline;
+      margin-left: 8px;
+    }
+
+    /* ── NAVIGATION ── */
+    .navbar {
+      background: #fff;
+      border-bottom: 1px solid #e8e8e8;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .navbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 5px;
+      color: #1a1a1a;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #1a1a1a;
+      text-decoration: none;
+    }
+    .nav-icons {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    .nav-icons svg {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #1a1a1a;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 520px;
+      overflow: hidden;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(0,0,0,0.60) 45%, rgba(0,0,0,0.05) 100%);
+      display: flex;
+      align-items: center;
+    }
+    .hero-content {
+      padding-left: 80px;
+      color: #fff;
+    }
+    .hero-eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #F7A96A;
+      margin-bottom: 14px;
+    }
+    .hero-headline {
+      font-size: 68px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -2px;
+      margin-bottom: 10px;
+    }
+    .hero-sub {
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.72);
+      margin-bottom: 36px;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: #F05A28;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 14px 38px;
+    }
+
+    /* ── CATEGORY CARDS ROW ── */
+    .category-row {
+      max-width: 1440px;
+      margin: 44px auto;
+      padding: 0 40px;
+    }
+    .category-row-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 20px;
+    }
+    .category-cards {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+    .category-card { cursor: pointer; }
+    .category-card img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+    }
+    .category-card-label {
+      margin-top: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #1a1a1a;
+    }
+
+    /* ── SHOP BY CATEGORY ── */
+    .shop-by-category {
+      max-width: 1440px;
+      margin: 52px auto;
+      padding: 0 40px;
+    }
+    .section-heading {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .category-tiles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .category-tile {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .category-tile img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+    .category-tile-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.5) 30%, transparent 70%);
+    }
+    .category-tile-label {
+      position: absolute;
+      bottom: 22px;
+      left: 22px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ── SOCIAL PROOF ── */
+    .social-proof {
+      background: #F5F0E8;
+      text-align: center;
+      padding: 64px 40px;
+    }
+    .social-proof-headline {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+    .stars-row {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .star { color: #F05A28; font-size: 20px; }
+    .social-proof-sub {
+      font-size: 12px;
+      color: #999;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* ── SECTION HEADER ROW ── */
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 24px;
+    }
+    .view-all-link {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #1a1a1a;
+      text-decoration: none;
+      border-bottom: 1px solid #1a1a1a;
+      padding-bottom: 1px;
+    }
+
+    /* ── BACK IN STOCK ── */
+    .back-in-stock {
+      max-width: 1440px;
+      margin: 52px auto;
+      padding: 0 40px;
+    }
+
+    /* ── PRODUCT GRID ── */
+    .product-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .product-card img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      background: #F5F5F5;
+      display: block;
+    }
+    .product-card-info { padding: 12px 0 0; }
+    .product-name {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .product-price {
+      font-size: 12px;
+      font-weight: 500;
+      color: #555;
+    }
+    .product-stars {
+      color: #F05A28;
+      font-size: 11px;
+      margin-top: 5px;
+      letter-spacing: 2px;
+    }
+
+    /* ── FEATURED STORIES ── */
+    .featured-stories {
+      max-width: 1440px;
+      margin: 52px auto;
+      padding: 0 40px;
+    }
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .story-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .story-card-body { padding: 14px 0 0; }
+    .story-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #F05A28;
+      margin-bottom: 8px;
+    }
+    .story-title {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    /* ── BEST SELLER ── */
+    .best-seller {
+      max-width: 1440px;
+      margin: 52px auto;
+      padding: 0 40px;
+    }
+
+    /* ── NEW ARRIVALS ── */
+    .new-arrivals {
+      max-width: 1440px;
+      margin: 52px auto;
+      padding: 0 40px;
+    }
+
+    /* ── AS SEEN IN ── */
+    .as-seen-in {
+      background: #fff;
+      border-top: 1px solid #ebebeb;
+      border-bottom: 1px solid #ebebeb;
+      padding: 44px 40px;
+      text-align: center;
+    }
+    .as-seen-in-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #bbb;
+      margin-bottom: 28px;
+    }
+    .press-logos {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 56px;
+      flex-wrap: wrap;
+    }
+    .press-logo {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ccc;
+      font-style: italic;
+      user-select: none;
+    }
+    .press-logo.serif {
+      font-family: Georgia, serif;
+      letter-spacing: 2px;
+      font-style: normal;
+    }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: #1a1a1a;
+      padding: 18px 40px;
+    }
+    .trust-bar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      gap: 64px;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+    }
+    .trust-item svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      stroke: #F05A28;
+    }
+    .trust-item-text strong {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .trust-item-text span {
+      font-size: 10px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.5px;
+    }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      background: #F5F0E8;
+      padding: 56px 40px;
+      text-align: center;
+    }
+    .newsletter-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #F05A28;
+      margin-bottom: 12px;
+    }
+    .newsletter-heading {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .newsletter-sub {
+      font-size: 12px;
+      color: #888;
+      letter-spacing: 0.5px;
+      margin-bottom: 28px;
+    }
+    .newsletter-form {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .newsletter-form input {
+      flex: 1;
+      border: 1px solid #ccc;
+      border-right: none;
+      padding: 13px 18px;
+      font-size: 12px;
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 0.5px;
+      outline: none;
+      background: #fff;
+    }
+    .newsletter-form button {
+      background: #F05A28;
+      color: #fff;
+      border: none;
+      padding: 13px 28px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-family: 'Montserrat', sans-serif;
+      cursor: pointer;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      position: relative;
+      overflow: hidden;
+    }
+    .footer-bg {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      object-position: center 60%;
+      display: block;
+      filter: brightness(0.3);
+    }
+    .footer-content {
+      position: absolute;
+      inset: 0;
+      padding: 36px 60px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .footer-logo {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 24px;
+      display: block;
+    }
+    .footer-columns {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 24px;
+    }
+    .footer-col h4 {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .footer-col li a {
+      font-size: 11px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      letter-spacing: 0.3px;
+    }
+    .footer-bottom {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ── MOBILE NAV OVERLAY ── */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      z-index: 200;
+      padding: 28px 32px;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav-close {
+      align-self: flex-end;
+      background: none;
+      border: none;
+      font-size: 32px;
+      cursor: pointer;
+      line-height: 1;
+      color: #1a1a1a;
+    }
+    .mobile-nav a {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #1a1a1a;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .category-cards { grid-template-columns: repeat(4, 1fr); }
+      .product-row { grid-template-columns: repeat(3, 1fr); }
+      .stories-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-columns { grid-template-columns: repeat(3, 1fr); }
+      .footer-content { padding: 32px 40px; }
+      .hero-content { padding-left: 48px; }
+      .hero-headline { font-size: 52px; }
+      .trust-bar-inner { gap: 36px; }
+      .press-logos { gap: 36px; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .navbar-inner { padding: 0 24px; }
+      .category-cards { grid-template-columns: repeat(3, 1fr); }
+      .category-tiles { grid-template-columns: repeat(2, 1fr); }
+      .product-row { grid-template-columns: repeat(2, 1fr); }
+      .stories-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-columns { grid-template-columns: repeat(2, 1fr); }
+      .footer-content { padding: 28px 28px; }
+      .footer-bg { height: 360px; }
+      .hero { height: 400px; }
+      .hero-content { padding-left: 32px; }
+      .hero-headline { font-size: 40px; }
+      .category-row, .shop-by-category, .back-in-stock, .featured-stories, .best-seller { padding: 0 24px; }
+      .trust-bar-inner { flex-wrap: wrap; gap: 20px; justify-content: flex-start; padding: 0 8px; }
+      .press-logos { gap: 24px; }
+      .press-logo { font-size: 15px; }
+      .newsletter-form { flex-direction: column; }
+      .newsletter-form input { border-right: 1px solid #ccc; border-bottom: none; }
+    }
+
+    @media (max-width: 480px) {
+      .category-cards { grid-template-columns: repeat(2, 1fr); }
+      .category-tiles { grid-template-columns: 1fr; }
+      .stories-grid { grid-template-columns: 1fr; }
+      .footer-columns { grid-template-columns: repeat(2, 1fr); }
+      .footer-content { padding: 24px 20px; }
+      .footer-bg { height: 420px; }
+      .hero { height: 280px; }
+      .hero-content { padding-left: 20px; }
+      .hero-headline { font-size: 30px; }
+      .hero-cta { padding: 12px 28px; }
+      .social-proof-headline { font-size: 20px; }
+      .trust-bar { padding: 16px 20px; }
+      .trust-bar-inner { gap: 16px; }
+      .trust-item-text span { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MOBILE NAV OVERLAY -->
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" onclick="document.getElementById('mobileNav').classList.remove('open')">×</button>
+    <a href="#">Watches</a>
+    <a href="#">Sunglasses</a>
+    <a href="#">Accessories</a>
+    <a href="#">Collections</a>
+    <a href="#">About</a>
+  </nav>
+
+  <!-- 1. ANNOUNCEMENT BAR -->
+  <div class="announcement-bar">
+    Summer Sale — 30% OFF Sitewide &nbsp;|&nbsp; Use code: <strong>SUMMER30</strong> &nbsp;<a href="#">Shop Now</a>
+  </div>
+
+  <!-- 2. NAVIGATION -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="nav-logo">MVMT</a>
+      <ul class="nav-links">
+        <li><a href="#">Watches</a></li>
+        <li><a href="#">Sunglasses</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">Collections</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+      <div class="nav-icons">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8">
+          <circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <div class="hamburger" onclick="document.getElementById('mobileNav').classList.add('open')">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. HERO BANNER -->
+  <section class="hero">
+    <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1600&q=80" alt="Summer Sale hero">
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <p class="hero-eyebrow">Summer Sale</p>
+        <h1 class="hero-headline">30% OFF*</h1>
+        <p class="hero-sub">On all watches, sunglasses &amp; accessories</p>
+        <a href="#" class="hero-cta">Shop Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CATEGORY CARDS ROW -->
+  <section class="category-row">
+    <p class="category-row-label">Shop By Product</p>
+    <div class="category-cards">
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=400&q=80" alt="Men's Watches">
+        <p class="category-card-label">Men's Watches</p>
+      </div>
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1549482199-bc1ca6f58502?w=400&q=80" alt="Women's Watches">
+        <p class="category-card-label">Women's Watches</p>
+      </div>
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1577744486770-020ab432da65?w=400&q=80" alt="Sunglasses">
+        <p class="category-card-label">Sunglasses</p>
+      </div>
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=400&q=80" alt="Bracelets">
+        <p class="category-card-label">Bracelets</p>
+      </div>
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1618375531912-867984bdfd87?w=400&q=80" alt="Accessories">
+        <p class="category-card-label">Accessories</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SHOP BY CATEGORY -->
+  <section class="shop-by-category">
+    <h2 class="section-heading">Shop By Category</h2>
+    <div class="category-tiles">
+      <div class="category-tile">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80" alt="Men">
+        <div class="category-tile-overlay"></div>
+        <span class="category-tile-label">Men</span>
+      </div>
+      <div class="category-tile">
+        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=700&q=80" alt="Women">
+        <div class="category-tile-overlay"></div>
+        <span class="category-tile-label">Women</span>
+      </div>
+      <div class="category-tile">
+        <img src="https://images.unsplash.com/photo-1577744486770-020ab432da65?w=700&q=80" alt="Sunglasses">
+        <div class="category-tile-overlay"></div>
+        <span class="category-tile-label">Sunglasses</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SOCIAL PROOF -->
+  <section class="social-proof">
+    <p class="social-proof-headline">Over 95,000 Five Star Reviews</p>
+    <div class="stars-row">
+      <span class="star">★</span>
+      <span class="star">★</span>
+      <span class="star">★</span>
+      <span class="star">★</span>
+      <span class="star">★</span>
+    </div>
+    <p class="social-proof-sub">4.8 / 5 &nbsp;·&nbsp; Verified by Shopify &amp; Trustpilot</p>
+  </section>
+
+  <!-- 7. BACK IN STOCK -->
+  <section class="back-in-stock">
+    <div class="section-header-row">
+      <h2 class="section-heading">Back In Stock</h2>
+      <a href="#" class="view-all-link">View All</a>
+    </div>
+    <div class="product-row">
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=500&q=80" alt="MVMT Chrono Black">
+        <div class="product-card-info">
+          <p class="product-name">MVMT Chrono Black</p>
+          <p class="product-price">$138</p>
+          <p class="product-stars">★★★★★</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=500&q=80" alt="MVMT Blacktop Rose Gold">
+        <div class="product-card-info">
+          <p class="product-name">MVMT Blacktop Rose Gold</p>
+          <p class="product-price">$128</p>
+          <p class="product-stars">★★★★★</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1548169874-53e85f753f1e?w=500&q=80" alt="MVMT Arc II Silver">
+        <div class="product-card-info">
+          <p class="product-name">MVMT Arc II Silver</p>
+          <p class="product-price">$108</p>
+          <p class="product-stars">★★★★☆</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=500&q=80" alt="MVMT Element Mesh">
+        <div class="product-card-info">
+          <p class="product-name">MVMT Element Mesh</p>
+          <p class="product-price">$118</p>
+          <p class="product-stars">★★★★★</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FEATURED STORIES -->
+  <section class="featured-stories">
+    <h2 class="section-heading">Featured Stories</h2>
+    <div class="stories-grid">
+      <div class="story-card">
+        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=80" alt="Story 1">
+        <div class="story-card-body">
+          <p class="story-tag">Style Guide</p>
+          <p class="story-title">The Best Summer Watches for Every Wrist</p>
+        </div>
+      </div>
+      <div class="story-card">
+        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80" alt="Story 2">
+        <div class="story-card-body">
+          <p class="story-tag">Behind the Brand</p>
+          <p class="story-title">How MVMT Changed the Watch Industry</p>
+        </div>
+      </div>
+      <div class="story-card">
+        <img src="https://images.unsplash.com/photo-1556306535-0f09a537f0a3?w=600&q=80" alt="Story 3">
+        <div class="story-card-body">
+          <p class="story-tag">Gift Guide</p>
+          <p class="story-title">Top Picks for Him This Season</p>
+        </div>
+      </div>
+      <div class="story-card">
+        <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&q=80" alt="Story 4">
+        <div class="story-card-body">
+          <p class="story-tag">Trends</p>
+          <p class="story-title">Minimalist Watches Are Having a Moment</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. BEST SELLERS -->
+  <section class="best-seller">
+    <div class="section-header-row">
+      <h2 class="section-heading">Best Sellers</h2>
+      <a href="#" class="view-all-link">View All</a>
+    </div>
+    <div class="product-row">
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=500&q=80" alt="MVMT Voyager Gunmetal">
+        <div class="product-card-info">
+          <p class="product-name">MVMT Voyager Gunmetal</p>
+          <p class="product-price">$148</p>
+          <p class="product-stars">★★★★★</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500&q=80" alt="MVMT Revolver Gold">
+        <div class="product-card-info">
+          <p class="product-name">MVMT Revolver Gold</p>
+          <p class="product-price">$158</p>
+          <p class="product-stars">★★★★★</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=500&q=80" alt="MVMT Signature All Black">
+        <div class="product-card-info">
+          <p class="product-name">MVMT Signature All Black</p>
+          <p class="product-price">$128</p>
+          <p class="product-stars">★★★★☆</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1549482199-bc1ca6f58502?w=500&q=80" alt="MVMT Legacy Rose">
+        <div class="product-card-info">
+          <p class="product-name">MVMT Legacy Rose</p>
+          <p class="product-price">$138</p>
+          <p class="product-stars">★★★★★</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. NEW ARRIVALS -->
+  <section class="new-arrivals">
+    <div class="section-header-row">
+      <h2 class="section-heading">New Arrivals</h2>
+      <a href="#" class="view-all-link">View All</a>
+    </div>
+    <div class="product-row">
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1594534475808-b18fc33b045e?w=500&q=80" alt="MVMT Dune Sand">
+        <div class="product-card-info">
+          <p class="product-name">MVMT Dune Sand</p>
+          <p class="product-price">$168</p>
+          <p class="product-stars">★★★★★</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=500&q=80" alt="MVMT Meridian Slate">
+        <div class="product-card-info">
+          <p class="product-name">MVMT Meridian Slate</p>
+          <p class="product-price">$148</p>
+          <p class="product-stars">★★★★★</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=500&q=80" alt="MVMT Cali II Navy">
+        <div class="product-card-info">
+          <p class="product-name">MVMT Cali II Navy</p>
+          <p class="product-price">$128</p>
+          <p class="product-stars">★★★★☆</p>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1539874754764-5a96559165b0?w=500&q=80" alt="MVMT Apex White">
+        <div class="product-card-info">
+          <p class="product-name">MVMT Apex White</p>
+          <p class="product-price">$138</p>
+          <p class="product-stars">★★★★★</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. AS SEEN IN -->
+  <section class="as-seen-in">
+    <p class="as-seen-in-label">As Seen In</p>
+    <div class="press-logos">
+      <span class="press-logo serif">Forbes</span>
+      <span class="press-logo">GQ</span>
+      <span class="press-logo serif">Vogue</span>
+      <span class="press-logo">Esquire</span>
+      <span class="press-logo serif">Business Insider</span>
+      <span class="press-logo">Hypebeast</span>
+    </div>
+  </section>
+
+  <!-- 13. TRUST BAR -->
+  <section class="trust-bar">
+    <div class="trust-bar-inner">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        <div class="trust-item-text">
+          <strong>Free Shipping</strong>
+          <span>On orders over $100</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/></svg>
+        <div class="trust-item-text">
+          <strong>30-Day Returns</strong>
+          <span>Hassle-free exchanges</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div class="trust-item-text">
+          <strong>2-Year Warranty</strong>
+          <span>On all products</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        <div class="trust-item-text">
+          <strong>Secure Checkout</strong>
+          <span>256-bit SSL encryption</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. NEWSLETTER -->
+  <section class="newsletter">
+    <p class="newsletter-eyebrow">Stay In The Loop</p>
+    <h2 class="newsletter-heading">Join The MVMT</h2>
+    <p class="newsletter-sub">Get exclusive deals, new arrivals, and style inspiration straight to your inbox.</p>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="email" placeholder="Enter your email address">
+      <button type="submit">Subscribe</button>
+    </form>
+  </section>
+
+  <!-- 15. FOOTER -->
+  <footer class="footer">
+    <img class="footer-bg" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80" alt="Palm Trees">
+    <div class="footer-content">
+      <div>
+        <span class="footer-logo">MVMT</span>
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h4>Shop</h4>
+            <ul>
+              <li><a href="#">Men's Watches</a></li>
+              <li><a href="#">Women's Watches</a></li>
+              <li><a href="#">Sunglasses</a></li>
+              <li><a href="#">Accessories</a></li>
+              <li><a href="#">New Arrivals</a></li>
+              <li><a href="#">Best Sellers</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>About</h4>
+            <ul>
+              <li><a href="#">Our Story</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Press</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Shipping &amp; Returns</a></li>
+              <li><a href="#">Track Order</a></li>
+              <li><a href="#">Warranty</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">Cookie Policy</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Follow Us</h4>
+            <ul>
+              <li><a href="#">Instagram</a></li>
+              <li><a href="#">Facebook</a></li>
+              <li><a href="#">TikTok</a></li>
+              <li><a href="#">YouTube</a></li>
+              <li><a href="#">Pinterest</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 MVMT. All rights reserved.</span>
+        <span>MVMT Watches &nbsp;|&nbsp; Los Angeles, CA</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
